@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | LUXORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="responsive.css">
+
+    <link rel="stylesheet" href="dark-mode.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <span class="logo-icon">L</span>
+
+        <span>LUXORA</span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="shop.html" class="active">Shop</a>
+
+        <a href="index.html#categories">Categories</a>
+
+        <a href="index.html#offers">Offers</a>
+
+        <a href="#">Contact</a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+        <button class="icon-btn" id="themeBtn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+
+        <a href="profile.html" class="icon-btn">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a href="cart.html" class="cart-btn">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span class="cart-count">0</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- SHOP HEADER -->
+
+<section class="shop-header">
+
+    <span class="section-label">DISCOVER</span>
+
+    <h1>Shop Everything.</h1>
+
+    <p>
+        Find products you'll love from our
+        collection of trending items.
+    </p>
+
+</section>
+
+
+<!-- SHOP CONTROLS -->
+
+<section class="shop-container">
+
+    <div class="shop-controls">
+
+        <div class="search-shop">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="shopSearch"
+                placeholder="Search products..."
+            >
+
+        </div>
+
+
+        <select id="categoryFilter">
+
+            <option value="all">All Categories</option>
+
+            <option value="Electronics">Electronics</option>
+
+            <option value="Fashion">Fashion</option>
+
+            <option value="Accessories">Accessories</option>
+
+            <option value="Photography">Photography</option>
+
+        </select>
+
+
+        <select id="sortProducts">
+
+            <option value="default">Sort By</option>
+
+            <option value="low">Price: Low to High</option>
+
+            <option value="high">Price: High to Low</option>
+
+            <option value="rating">Highest Rated</option>
+
+        </select>
+
+    </div>
+
+
+    <div class="shop-layout">
+
+        <aside class="shop-sidebar">
+
+            <h3>Categories</h3>
+
+            <button class="category-filter active"
+                    data-category="all">
+
+                All Products
+
+            </button>
+
+            <button class="category-filter"
+                    data-category="Electronics">
+
+                Electronics
+
+            </button>
+
+            <button class="category-filter"
+                    data-category="Fashion">
+
+                Fashion
+
+            </button>
+
+            <button class="category-filter"
+                    data-category="Accessories">
+
+                Accessories
+
+            </button>
+
+            <button class="category-filter"
+                    data-category="Photography">
+
+                Photography
+
+            </button>
+
+
+            <div class="sidebar-offer">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <h3>Special Offer</h3>
+
+                <p>
+                    Get up to 50% off selected products.
+                </p>
+
+                <a href="#">
+                    Shop Sale →
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <main>
+
+            <div class="products-top">
+
+                <span id="productCount">
+                    8 Products
+                </span>
+
+            </div>
+
+
+            <div class="product-grid"
+                 id="productGrid">
+
+            </div>
+
+
+            <div class="no-products"
+                 id="noProducts">
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <h3>No products found</h3>
+
+                <p>
+                    Try changing your search or category.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+
+                <span class="logo-icon">L</span>
+
+                <span>LUXORA</span>
+
+            </div>
+
+            <p>
+                Your modern destination for
+                products that make life better.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Shop</h3>
+
+            <a href="shop.html">All Products</a>
+
+            <a href="#">Fashion</a>
+
+            <a href="#">Electronics</a>
+
+            <a href="#">Beauty</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Account</h3>
+
+            <a href="login.html">Login</a>
+
+            <a href="register.html">Register</a>
+
+            <a href="profile.html">Profile</a>
+
+            <a href="order.html">Orders</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 LUXORA. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="products.js"></script>
+
+
+<script>
+
+const productGrid =
+    document.getElementById("productGrid");
+
+const noProducts =
+    document.getElementById("noProducts");
+
+const productCount =
+    document.getElementById("productCount");
+
+const searchInput =
+    document.getElementById("shopSearch");
+
+const categoryFilter =
+    document.getElementById("categoryFilter");
+
+const sortProducts =
+    document.getElementById("sortProducts");
+
+
+let selectedCategory = "all";
+
+
+function displayProducts(list) {
+
+    productGrid.innerHTML = "";
+
+
+    if (list.length === 0) {
+
+        noProducts.style.display = "block";
+
+        productCount.textContent = "0 Products";
+
+        return;
+
+    }
+
+
+    noProducts.style.display = "none";
+
+
+    productCount.textContent =
+        `${list.length} Products`;
+
+
+    list.forEach(product => {
+
+        const card =
+            document.createElement("div");
+
+        card.className = "product-card";
+
+
+        card.innerHTML = `
+
+            <div class="product-image">
+
+                <span class="sale-badge">
+                    ${product.badge}
+                </span>
+
+                <button class="wishlist">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <div class="fake-product ${product.type}-product">
+
+                    <i class="fa-solid ${product.icon}"></i>
+
+                </div>
+
+                <button class="quick-view"
+                        onclick="openProduct(${product.id})">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Quick View
+
+                </button>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+
+                    ${product.category}
+
+                </span>
+
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+
+                <div class="rating">
+
+                    <span>
+                        ★★★★★
+                    </span>
+
+                    <small>
+                        (${product.reviews})
+                    </small>
+
+                </div>
+
+
+                <div class="price-row">
+
+                    <strong>
+                        Rs. ${product.price.toLocaleString()}
+                    </strong>
+
+                    ${
+                        product.oldPrice
+                        ?
+                        `<del>
+                            Rs. ${product.oldPrice.toLocaleString()}
+                        </del>`
+                        :
+                        ""
+                    }
+
+                </div>
+
+
+                <button class="add-cart"
+                        onclick="addToCart(${product.id})">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        productGrid.appendChild(card);
+
+
+        const wishlist =
+            card.querySelector(".wishlist");
+
+
+        wishlist.addEventListener("click", () => {
+
+            const icon =
+                wishlist.querySelector("i");
+
+            icon.classList.toggle("fa-regular");
+
+            icon.classList.toggle("fa-solid");
+
+            wishlist.classList.toggle("liked");
+
+        });
+
+    });
+
+}
+
+
+function filterProducts() {
+
+    let result = [...products];
+
+
+    const search =
+        searchInput.value.toLowerCase().trim();
+
+
+    if (search) {
+
+        result = result.filter(product =>
+
+            product.name
+                .toLowerCase()
+                .includes(search)
+
+            ||
+
+            product.category
+                .toLowerCase()
+                .includes(search)
+
+        );
+
+    }
+
+
+    if (selectedCategory !== "all") {
+
+        result = result.filter(product =>
+
+            product.category === selectedCategory
+
+        );
+
+    }
+
+
+    if (categoryFilter.value !== "all") {
+
+        result = result.filter(product =>
+
+            product.category === categoryFilter.value
+
+        );
+
+    }
+
+
+    switch (sortProducts.value) {
+
+        case "low":
+
+            result.sort(
+                (a, b) => a.price - b.price
+            );
+
+            break;
+
+
+        case "high":
+
+            result.sort(
+                (a, b) => b.price - a.price
+            );
+
+            break;
+
+
+        case "rating":
+
+            result.sort(
+                (a, b) => b.rating - a.rating
+            );
+
+            break;
+
+    }
+
+
+    displayProducts(result);
+
+}
+
+
+searchInput.addEventListener(
+    "input",
+    filterProducts
+);
+
+
+categoryFilter.addEventListener(
+    "change",
+    filterProducts
+);
+
+
+sortProducts.addEventListener(
+    "change",
+    filterProducts
+);
+
+
+document
+    .querySelectorAll(".category-filter")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document
+                .querySelectorAll(".category-filter")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+
+            button.classList.add("active");
+
+
+            selectedCategory =
+                button.dataset.category;
+
+
+            categoryFilter.value =
+                selectedCategory;
+
+
+            filterProducts();
+
+        });
+
+    });
+
+
+/* ADD TO CART */
+
+function addToCart(id) {
+
+    const product =
+        products.find(p => p.id === id);
+
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem("luxoraCart")
+        ) || [];
+
+
+    const existing =
+        cart.find(item => item.id === id);
+
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            id: product.id,
+
+            name: product.name,
+
+            price: product.price,
+
+            category: product.category,
+
+            icon: product.icon,
+
+            type: product.type,
+
+            quantity: 1
+
+        });
+
+    }
+
+
+    localStorage.setItem(
+        "luxoraCart",
+        JSON.stringify(cart)
+    );
+
+
+    updateCartCount();
+
+
+    alert(
+        `${product.name} added to your cart!`
+    );
+
+}
+
+
+/* CART COUNT */
+
+function updateCartCount() {
+
+    const cart =
+        JSON.parse(
+            localStorage.getItem("luxoraCart")
+        ) || [];
+
+
+    const count =
+        cart.reduce(
+            (total, item) =>
+                total + item.quantity,
+            0
+        );
+
+
+    document.querySelector(
+        ".cart-count"
+    ).textContent = count;
+
+}
+
+
+function openProduct(id) {
+
+    localStorage.setItem(
+        "selectedProduct",
+        id
+    );
+
+    window.location.href =
+        "product.html";
+
+}
+
+
+/* DARK MODE */
+
+const themeBtn =
+    document.getElementById("themeBtn");
+
+
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+
+    const icon =
+        themeBtn.querySelector("i");
+
+
+    if (
+        document.body.classList.contains("dark")
+    ) {
+
+        icon.classList.replace(
+            "fa-moon",
+            "fa-sun"
+        );
+
+    } else {
+
+        icon.classList.replace(
+            "fa-sun",
+            "fa-moon"
+        );
+
+    }
+
+});
+
+
+displayProducts(products);
+
+updateCartCount();
+
+</script>
+
+</body>
+
+</html>

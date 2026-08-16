@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUXORA | Modern Shopping</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="responsive.css">
+
+    <!-- Dark Mode CSS -->
+    <link rel="stylesheet" href="dark-mode.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">L</span>
+        <span>LUXORA</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+
+        <button class="icon-btn" id="searchBtn" title="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button class="icon-btn" id="themeBtn" title="Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="profile.html" class="icon-btn">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html" class="cart-btn">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count">0</span>
+        </a>
+
+        <button class="mobile-menu" id="mobileMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= SEARCH BAR ================= -->
+
+<div class="search-container" id="searchContainer">
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+        >
+
+        <button id="closeSearch">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-bolt"></i>
+            NEW COLLECTION 2026
+        </div>
+
+        <h1>
+            SHOP
+            <span>WITHOUT</span>
+            LIMITS.
+        </h1>
+
+        <p>
+            Discover products you'll love.
+            From everyday essentials to
+            extraordinary finds — everything
+            is waiting for you.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="shop.html" class="primary-btn">
+                Shop Now
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#categories" class="secondary-btn">
+                Explore Categories
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>10K+</strong>
+                <span>Products</span>
+            </div>
+
+            <div>
+                <strong>50K+</strong>
+                <span>Customers</span>
+            </div>
+
+            <div>
+                <strong>4.9</strong>
+                <span>Rating ⭐</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="hero-glow"></div>
+
+        <div class="floating-card card-one">
+            <i class="fa-solid fa-headphones"></i>
+            <div>
+                <strong>Audio</strong>
+                <small>Premium Sound</small>
+            </div>
+        </div>
+
+        <div class="floating-card card-two">
+            <i class="fa-solid fa-shirt"></i>
+            <div>
+                <strong>Fashion</strong>
+                <small>New Styles</small>
+            </div>
+        </div>
+
+        <div class="hero-product">
+
+            <div class="product-circle">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <div class="hero-product-info">
+                <span>Trending</span>
+                <h3>Everything You Need</h3>
+                <p>Starting from <b>Rs. 999</b></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="section" id="categories">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">EXPLORE</span>
+            <h2>Shop by Category</h2>
+        </div>
+
+        <a href="shop.html" class="view-all">
+            View All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <a href="shop.html" class="category-card category-fashion">
+            <div class="category-icon">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+
+            <h3>Fashion</h3>
+            <p>2,450 Products</p>
+
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </span>
+        </a>
+
+
+        <a href="shop.html" class="category-card category-tech">
+            <div class="category-icon">
+                <i class="fa-solid fa-laptop"></i>
+            </div>
+
+            <h3>Electronics</h3>
+            <p>1,820 Products</p>
+
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </span>
+        </a>
+
+
+        <a href="shop.html" class="category-card category-beauty">
+            <div class="category-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h3>Beauty</h3>
+            <p>1,260 Products</p>
+
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </span>
+        </a>
+
+
+        <a href="shop.html" class="category-card category-home">
+            <div class="category-icon">
+                <i class="fa-solid fa-house"></i>
+            </div>
+
+            <h3>Home & Living</h3>
+            <p>3,100 Products</p>
+
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+
+<section class="section products-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">TRENDING NOW</span>
+            <h2>Featured Products</h2>
+        </div>
+
+        <a href="shop.html" class="view-all">
+            See All Products
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="product-grid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <span class="sale-badge">-20%</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <div class="fake-product purple-product">
+                    <i class="fa-solid fa-headphones"></i>
+                </div>
+
+                <button class="quick-view">
+                    <i class="fa-solid fa-eye"></i>
+                    Quick View
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">Electronics</span>
+
+                <h3>Wireless Headphones Pro</h3>
+
+                <div class="rating">
+                    <span>★★★★★</span>
+                    <small>(128)</small>
+                </div>
+
+                <div class="price-row">
+                    <strong>Rs. 7,999</strong>
+                    <del>Rs. 9,999</del>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <span class="new-badge">NEW</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <div class="fake-product blue-product">
+                    <i class="fa-solid fa-watch-smart"></i>
+                </div>
+
+                <button class="quick-view">
+                    <i class="fa-solid fa-eye"></i>
+                    Quick View
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">Accessories</span>
+
+                <h3>Smart Watch Ultra</h3>
+
+                <div class="rating">
+                    <span>★★★★★</span>
+                    <small>(94)</small>
+                </div>
+
+                <div class="price-row">
+                    <strong>Rs. 12,499</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <span class="sale-badge">-15%</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <div class="fake-product pink-product">
+                    <i class="fa-solid fa-shoe-prints"></i>
+                </div>
+
+                <button class="quick-view">
+                    <i class="fa-solid fa-eye"></i>
+                    Quick View
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">Fashion</span>
+
+                <h3>Urban Runner Sneakers</h3>
+
+                <div class="rating">
+                    <span>★★★★★</span>
+                    <small>(215)</small>
+                </div>
+
+                <div class="price-row">
+                    <strong>Rs. 5,499</strong>
+                    <del>Rs. 6,499</del>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <span class="hot-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    HOT
+                </span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <div class="fake-product orange-product">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+
+                <button class="quick-view">
+                    <i class="fa-solid fa-eye"></i>
+                    Quick View
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">Photography</span>
+
+                <h3>Mini Digital Camera</h3>
+
+                <div class="rating">
+                    <span>★★★★★</span>
+                    <small>(76)</small>
+                </div>
+
+                <div class="price-row">
+                    <strong>Rs. 15,999</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= OFFER BANNER ================= -->
+
+<section class="offer-section" id="offers">
+
+    <div class="offer-content">
+
+        <span class="section-label">LIMITED TIME</span>
+
+        <h2>UP TO <span>50% OFF</span></h2>
+
+        <p>
+            Don't miss our biggest shopping event of the season.
+            Grab your favorites before they're gone.
+        </p>
+
+        <a href="shop.html" class="primary-btn">
+            Shop The Sale
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="offer-decoration">
+        50%
+    </div>
+
+</section>
+
+
+<!-- ================= WHY LUXORA ================= -->
+
+<section class="section">
+
+    <div class="section-heading center-heading">
+
+        <div>
+            <span class="section-label">WHY LUXORA</span>
+            <h2>Shopping Made Better</h2>
+        </div>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <h3>Fast Delivery</h3>
+
+            <p>
+                Get your favorite products delivered
+                quickly and safely.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3>Secure Shopping</h3>
+
+            <p>
+                Your information and payments
+                are protected.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-rotate-left"></i>
+            </div>
+
+            <h3>Easy Returns</h3>
+
+            <p>
+                Not satisfied? Return your order
+                without the hassle.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h3>24/7 Support</h3>
+
+            <p>
+                Our support team is always
+                ready to help.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter" id="contact">
+
+    <div>
+
+        <span class="section-label">STAY UPDATED</span>
+
+        <h2>Get the latest deals.</h2>
+
+        <p>
+            Subscribe and receive exclusive offers
+            directly in your inbox.
+        </p>
+
+    </div>
+
+
+    <form class="newsletter-form">
+
+        <input
+            type="email"
+            placeholder="Enter your email address"
+            required
+        >
+
+        <button type="submit">
+            Subscribe
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+                <span class="logo-icon">L</span>
+                <span>LUXORA</span>
+            </div>
+
+            <p>
+                Your modern destination for
+                products that make life better.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Shop</h3>
+
+            <a href="shop.html">All Products</a>
+            <a href="shop.html">Fashion</a>
+            <a href="shop.html">Electronics</a>
+            <a href="shop.html">Beauty</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Account</h3>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="profile.html">My Profile</a>
+            <a href="order.html">My Orders</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Help</h3>
+
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">FAQs</a>
+            <a href="#">Contact Us</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 LUXORA. All rights reserved.</p>
+
+        <div>
+            <span>Privacy Policy</span>
+            <span>Terms & Conditions</span>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    /* SEARCH */
+
+    const searchBtn = document.getElementById("searchBtn");
+    const searchContainer = document.getElementById("searchContainer");
+    const closeSearch = document.getElementById("closeSearch");
+
+    searchBtn.addEventListener("click", () => {
+        searchContainer.classList.add("show");
+        document.getElementById("searchInput").focus();
+    });
+
+    closeSearch.addEventListener("click", () => {
+        searchContainer.classList.remove("show");
+    });
+
+
+    /* DARK MODE */
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+
+        document.body.classList.toggle("dark");
+
+        const icon = themeBtn.querySelector("i");
+
+        if (document.body.classList.contains("dark")) {
+            icon.classList.remove("fa-moon");
+            icon.classList.add("fa-sun");
+        } else {
+            icon.classList.remove("fa-sun");
+            icon.classList.add("fa-moon");
+        }
+
+    });
+
+
+    /* MOBILE MENU */
+
+    const mobileMenu = document.getElementById("mobileMenu");
+    const navLinks = document.querySelector(".nav-links");
+
+    mobileMenu.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+    });
+
+
+    /* CART */
+
+    let cartCount = 0;
+
+    const addCartButtons = document.querySelectorAll(".add-cart");
+    const cartCounter = document.querySelector(".cart-count");
+
+    addCartButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            cartCount++;
+
+            cartCounter.textContent = cartCount;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-check"></i> Added!';
+
+            button.classList.add("added");
+
+            setTimeout(() => {
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-cart-plus"></i> Add to Cart';
+
+                button.classList.remove("added");
+
+            }, 1500);
+
+        });
+
+    });
+
+
+    /* WISHLIST */
+
+    const wishlistButtons = document.querySelectorAll(".wishlist");
+
+    wishlistButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const icon = button.querySelector("i");
+
+            icon.classList.toggle("fa-regular");
+            icon.classList.toggle("fa-solid");
+
+            button.classList.toggle("liked");
+
+        });
+
+    });
+
+
+    /* NEWSLETTER */
+
+    const newsletter = document.querySelector(".newsletter-form");
+
+    newsletter.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const button = this.querySelector("button");
+
+        button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Subscribed!';
+
+        this.reset();
+
+    });
+
+</script>
+
+</body>
+</html>

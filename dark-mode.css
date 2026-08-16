@@ -1,0 +1,54 @@
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark {
+
+    --bg: #09090d;
+
+    --surface: #111118;
+
+    --surface-2: #191922;
+
+    --text: #f5f5fa;
+
+    --text-light: #92929e;
+
+    --border: #292933;
+
+    --shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+}
+
+body.dark .navbar {
+    background: rgba(9, 9, 13, 0.85);
+}
+
+body.dark .floating-card {
+    background: rgba(25, 25, 34, 0.9);
+
+    color: white;
+}
+
+body.dark .wishlist {
+    background: rgba(20, 20, 27, 0.9);
+
+    color: white;
+}
+
+body.dark .footer {
+    background: #050507;
+}
+
+body.dark .secondary-btn:hover {
+    background: var(--surface-2);
+}
+
+body.dark .category-arrow {
+    background: var(--surface-2);
+}
+
+body.dark .search-container {
+    background: rgba(9, 9, 13, 0.98);
+}

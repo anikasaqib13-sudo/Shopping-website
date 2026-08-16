@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product | LUXORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="responsive.css">
+
+    <link rel="stylesheet" href="dark-mode.css">
+
+    <style>
+
+        /* ================= PRODUCT PAGE ================= */
+
+        .product-page {
+            padding: 80px 7%;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 35px;
+
+            font-size: 13px;
+
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .product-details {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: start;
+        }
+
+        /* IMAGE */
+
+        .product-main-image {
+            min-height: 550px;
+
+            border-radius: 30px;
+
+            background: var(--surface-2);
+
+            border: 1px solid var(--border);
+
+            display: grid;
+
+            place-items: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .product-main-icon {
+            width: 320px;
+            height: 320px;
+
+            border-radius: 70px;
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 120px;
+
+            color: white;
+
+            box-shadow:
+                0 30px 70px rgba(0,0,0,0.15);
+
+            transition: 0.5s;
+        }
+
+        .product-main-image:hover .product-main-icon {
+            transform:
+                scale(1.06)
+                rotate(-4deg);
+        }
+
+        .product-image-badge {
+            position: absolute;
+
+            top: 25px;
+            left: 25px;
+
+            padding: 9px 14px;
+
+            border-radius: 10px;
+
+            background: #ff4f76;
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+        /* PRODUCT INFO */
+
+        .product-details-info {
+            padding-top: 10px;
+        }
+
+        .product-category-big {
+            color: var(--primary);
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+        }
+
+        .product-details-info h1 {
+            margin-top: 12px;
+
+            font-size: clamp(35px, 4vw, 55px);
+
+            line-height: 1.05;
+
+            letter-spacing: -2.5px;
+        }
+
+        .product-rating-big {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-top: 20px;
+        }
+
+        .product-rating-big .stars {
+            color: #ffad1f;
+
+            letter-spacing: 2px;
+        }
+
+        .product-rating-big span {
+            color: var(--text-light);
+
+            font-size: 13px;
+        }
+
+        .product-price-big {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-top: 25px;
+        }
+
+        .product-price-big strong {
+            font-size: 32px;
+        }
+
+        .product-price-big del {
+            color: var(--text-light);
+
+            font-size: 16px;
+        }
+
+        .discount-text {
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            background: rgba(255,79,118,0.1);
+
+            color: #ff4f76;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+        .product-description {
+            margin-top: 25px;
+
+            color: var(--text-light);
+
+            line-height: 1.8;
+
+            font-size: 14px;
+        }
+
+        /* DIVIDER */
+
+        .product-divider {
+            height: 1px;
+
+            background: var(--border);
+
+            margin: 30px 0;
+        }
+
+        /* QUANTITY */
+
+        .quantity-title {
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .quantity-control {
+            display: flex;
+
+            align-items: center;
+
+            width: max-content;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            width: 42px;
+            height: 42px;
+
+            border: none;
+
+            background: var(--surface-2);
+
+            color: var(--text);
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+        .quantity-control button:hover {
+            background: var(--primary);
+
+            color: white;
+        }
+
+        .quantity-control span {
+            width: 45px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+        /* ACTION BUTTONS */
+
+        .product-actions {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr 55px;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .product-action-btn {
+            padding: 16px;
+
+            border-radius: 12px;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            transition: 0.3s;
+        }
+
+        .add-product-btn {
+            background: var(--text);
+
+            color: white;
+        }
+
+        .add-product-btn:hover {
+            background: var(--primary);
+
+            transform: translateY(-3px);
+        }
+
+        .buy-product-btn {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--pink)
+                );
+
+            color: white;
+
+            box-shadow:
+                0 10px 25px
+                rgba(118,87,255,0.2);
+        }
+
+        .buy-product-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(118,87,255,0.35);
+        }
+
+        .wishlist-product-btn {
+            border: 1px solid var(--border);
+
+            background: var(--surface);
+
+            color: var(--text);
+        }
+
+        .wishlist-product-btn:hover,
+        .wishlist-product-btn.liked {
+            color: #ff4f76;
+
+            border-color: #ff4f76;
+        }
+
+        /* FEATURES */
+
+        .product-features {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+        .product-feature {
+            padding: 15px;
+
+            border-radius: 13px;
+
+            background: var(--surface-2);
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+        }
+
+        .product-feature i {
+            color: var(--primary);
+
+            font-size: 18px;
+        }
+
+        .product-feature div {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 3px;
+        }
+
+        .product-feature strong {
+            font-size: 11px;
+        }
+
+        .product-feature small {
+            color: var(--text-light);
+
+            font-size: 9px;
+        }
+
+        /* NOT FOUND */
+
+        .product-not-found {
+            display: none;
+
+            text-align: center;
+
+            padding: 150px 20px;
+        }
+
+        .product-not-found i {
+            font-size: 60px;
+
+            color: var(--primary);
+
+            margin-bottom: 20px;
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            padding: 15px 20px;
+
+            border-radius: 12px;
+
+            background: #16161d;
+
+            color: white;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.25);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            transform: translateY(120px);
+
+            opacity: 0;
+
+            transition: 0.4s;
+
+            z-index: 9999;
+
+            font-size: 13px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+
+            opacity: 1;
+        }
+
+        .toast i {
+            color: #39e58c;
+        }
+
+
+        @media(max-width: 900px) {
+
+            .product-details {
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+            }
+
+            .product-main-image {
+                min-height: 450px;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .product-page {
+                padding: 50px 5%;
+            }
+
+            .product-main-icon {
+                width: 230px;
+                height: 230px;
+
+                font-size: 80px;
+            }
+
+            .product-actions {
+                grid-template-columns: 1fr;
+
+            }
+
+            .wishlist-product-btn {
+                height: 50px;
+            }
+
+            .product-features {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <span class="logo-icon">L</span>
+
+        <span>LUXORA</span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="shop.html">Shop</a>
+
+        <a href="index.html#categories">Categories</a>
+
+        <a href="index.html#offers">Offers</a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+        <button
+            class="icon-btn"
+            id="themeBtn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+
+        <a
+            href="profile.html"
+            class="icon-btn">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a
+            href="cart.html"
+            class="cart-btn">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span class="cart-count">0</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= PRODUCT ================= -->
+
+<main class="product-page">
+
+
+    <div class="breadcrumb">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="shop.html">
+            Shop
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span id="breadcrumbName">
+            Product
+        </span>
+
+    </div>
+
+
+    <div
+        class="product-details"
+        id="productDetails">
+
+
+        <!-- IMAGE -->
+
+        <div class="product-main-image">
+
+            <span
+                class="product-image-badge"
+                id="productBadge">
+                SALE
+            </span>
+
+
+            <div
+                class="product-main-icon"
+                id="productIcon">
+
+            </div>
+
+        </div>
+
+
+        <!-- INFO -->
+
+        <div class="product-details-info">
+
+            <span
+                class="product-category-big"
+                id="productCategory">
+
+                Electronics
+
+            </span>
+
+
+            <h1 id="productName">
+                Product Name
+            </h1>
+
+
+            <div class="product-rating-big">
+
+                <span class="stars">
+                    ★★★★★
+                </span>
+
+                <span id="productRating">
+                    4.8
+                </span>
+
+                <span id="productReviews">
+                    (128 reviews)
+                </span>
+
+            </div>
+
+
+            <div class="product-price-big">
+
+                <strong id="productPrice">
+                    Rs. 0
+                </strong>
+
+                <del id="productOldPrice"></del>
+
+                <span
+                    class="discount-text"
+                    id="discountText">
+                </span>
+
+            </div>
+
+
+            <p
+                class="product-description"
+                id="productDescription">
+
+                Premium quality product designed
+                for modern everyday use.
+
+            </p>
+
+
+            <div class="product-divider"></div>
+
+
+            <!-- QUANTITY -->
+
+            <div class="quantity-title">
+                Quantity
+            </div>
+
+
+            <div class="quantity-control">
+
+                <button id="minusBtn">
+
+                    <i class="fa-solid fa-minus"></i>
+
+                </button>
+
+
+                <span id="quantity">
+                    1
+                </span>
+
+
+                <button id="plusBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="product-actions">
+
+                <button
+                    class="product-action-btn add-product-btn"
+                    id="addCartBtn">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+
+                    Add to Cart
+
+                </button>
+
+
+                <button
+                    class="product-action-btn buy-product-btn"
+                    id="buyNowBtn">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                    Buy Now
+
+                </button>
+
+
+                <button
+                    class="product-action-btn wishlist-product-btn"
+                    id="wishlistBtn">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="product-features">
+
+                <div class="product-feature">
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                    <div>
+
+                        <strong>Fast Delivery</strong>
+
+                        <small>2–5 Business Days</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-feature">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    <div>
+
+                        <strong>Easy Returns</strong>
+
+                        <small>7 Days Return</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-feature">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+
+                        <strong>Secure</strong>
+
+                        <small>100% Protected</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOT FOUND -->
+
+    <div
+        class="product-not-found"
+        id="productNotFound">
+
+        <i class="fa-solid fa-box-open"></i>
+
+        <h2>Product Not Found</h2>
+
+        <p>
+            Sorry, we couldn't find this product.
+        </p>
+
+        <br>
+
+        <a
+            href="shop.html"
+            class="primary-btn">
+
+            Back to Shop
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Added to cart!
+    </span>
+
+</div>
+
+
+<script src="products.js"></script>
+
+
+<script>
+
+    /* =========================================
+       GET SELECTED PRODUCT
+    ========================================= */
+
+    const selectedId =
+        Number(
+            localStorage.getItem("selectedProduct")
+        );
+
+
+    const product =
+        products.find(
+            item => item.id === selectedId
+        );
+
+
+    const productDetails =
+        document.getElementById(
+            "productDetails"
+        );
+
+
+    const productNotFound =
+        document.getElementById(
+            "productNotFound"
+        );
+
+
+    if (!product) {
+
+        productDetails.style.display =
+            "none";
+
+        productNotFound.style.display =
+            "block";
+
+    } else {
+
+        loadProduct();
+
+    }
+
+
+    /* =========================================
+       LOAD PRODUCT
+    ========================================= */
+
+    function loadProduct() {
+
+        document.title =
+            `${product.name} | LUXORA`;
+
+
+        document.getElementById(
+            "breadcrumbName"
+        ).textContent =
+            product.name;
+
+
+        document.getElementById(
+            "productCategory"
+        ).textContent =
+            product.category;
+
+
+        document.getElementById(
+            "productName"
+        ).textContent =
+            product.name;
+
+
+        document.getElementById(
+            "productRating"
+        ).textContent =
+            product.rating;
+
+
+        document.getElementById(
+            "productReviews"
+        ).textContent =
+            `(${product.reviews} reviews)`;
+
+
+        document.getElementById(
+            "productPrice"
+        ).textContent =
+            `Rs. ${product.price.toLocaleString()}`;
+
+
+        const oldPrice =
+            document.getElementById(
+                "productOldPrice"
+            );
+
+
+        const discount =
+            document.getElementById(
+                "discountText"
+            );
+
+
+        if (product.oldPrice) {
+
+            oldPrice.textContent =
+                `Rs. ${product.oldPrice.toLocaleString()}`;
+
+
+            const percentage =
+                Math.round(
+                    (
+                        (product.oldPrice - product.price)
+                        /
+                        product.oldPrice
+                    ) * 100
+                );
+
+
+            discount.textContent =
+                `${percentage}% OFF`;
+
+        } else {
+
+            oldPrice.textContent = "";
+
+            discount.textContent = "";
+
+        }
+
+
+        const icon =
+            document.getElementById(
+                "productIcon"
+            );
+
+
+        icon.className =
+            `product-main-icon ${product.type}-product`;
+
+
+        icon.innerHTML =
+            `<i class="fa-solid ${product.icon}"></i>`;
+
+
+        document.getElementById(
+            "productBadge"
+        ).textContent =
+            product.badge;
+
+
+        document.getElementById(
+            "productDescription"
+        ).textContent =
+            getDescription(product);
+
+    }
+
+
+    /* =========================================
+       DESCRIPTION
+    ========================================= */
+
+    function getDescription(product) {
+
+        return `
+            Experience premium quality with the
+            ${product.name}. Carefully selected by
+            LUXORA to give you excellent performance,
+            modern design and everyday convenience.
+            Perfect for customers who want quality
+            without compromising on style.
+        `;
+
+    }
+
+
+    /* =========================================
+       QUANTITY
+    ========================================= */
+
+    let quantity = 1;
+
+
+    const quantityDisplay =
+        document.getElementById(
+            "quantity"
+        );
+
+
+    document.getElementById(
+        "minusBtn"
+    ).addEventListener("click", () => {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            quantityDisplay.textContent =
+                quantity;
+
+        }
+
+    });
+
+
+    document.getElementById(
+        "plusBtn"
+    ).addEventListener("click", () => {
+
+        if (quantity < 20) {
+
+            quantity++;
+
+            quantityDisplay.textContent =
+                quantity;
+
+        }
+
+    });
+
+
+    /* =========================================
+       ADD TO CART
+    ========================================= */
+
+    document.getElementById(
+        "addCartBtn"
+    ).addEventListener("click", () => {
+
+        addProductToCart();
+
+        showToast(
+            `${product.name} added to cart!`
+        );
+
+    });
+
+
+    function addProductToCart() {
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem(
+                    "luxoraCart"
+                )
+            ) || [];
+
+
+        const existing =
+            cart.find(
+                item =>
+                    item.id === product.id
+            );
+
+
+        if (existing) {
+
+            existing.quantity += quantity;
+
+        } else {
+
+            cart.push({
+
+                id: product.id,
+
+                name: product.name,
+
+                price: product.price,
+
+                category: product.category,
+
+                icon: product.icon,
+
+                type: product.type,
+
+                quantity: quantity
+
+            });
+
+        }
+
+
+        localStorage.setItem(
+            "luxoraCart",
+            JSON.stringify(cart)
+        );
+
+
+        updateCartCount();
+
+    }
+
+
+    /* =========================================
+       BUY NOW
+    ========================================= */
+
+    document.getElementById(
+        "buyNowBtn"
+    ).addEventListener("click", () => {
+
+        addProductToCart();
+
+        window.location.href =
+            "checkout.html";
+
+    });
+
+
+    /* =========================================
+       CART COUNT
+    ========================================= */
+
+    function updateCartCount() {
+
+        const cart =
+            JSON.parse(
+                localStorage.getItem(
+                    "luxoraCart"
+                )
+            ) || [];
+
+
+        const count =
+            cart.reduce(
+                (total, item) =>
+                    total + item.quantity,
+                0
+            );
+
+
+        document.querySelector(
+            ".cart-count"
+        ).textContent = count;
+
+    }
+
+
+    /* =========================================
+       WISHLIST
+    ========================================= */
+
+    document.getElementById(
+        "wishlistBtn"
+    ).addEventListener("click", function() {
+
+        const icon =
+            this.querySelector("i");
+
+
+        icon.classList.toggle(
+            "fa-regular"
+        );
+
+
+        icon.classList.toggle(
+            "fa-solid"
+        );
+
+
+        this.classList.toggle(
+            "liked"
+        );
+
+    });
+
+
+    /* =========================================
+       TOAST
+    ========================================= */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        document.getElementById(
+            "toastMessage"
+        ).textContent =
+            message;
+
+
+        toast.classList.add(
+            "show"
+        );
+
+
+        setTimeout(() => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        }, 2500);
+
+    }
+
+
+    /* =========================================
+       DARK MODE
+    ========================================= */
+
+    const themeBtn =
+        document.getElementById(
+            "themeBtn"
+        );
+
+
+    themeBtn.addEventListener(
+        "click",
+        () => {
+
+            document.body.classList.toggle(
+                "dark"
+            );
+
+
+            const icon =
+                themeBtn.querySelector(
+                    "i"
+                );
+
+
+            if (
+                document.body.classList.contains(
+                    "dark"
+                )
+            ) {
+
+                icon.classList.replace(
+                    "fa-moon",
+                    "fa-sun"
+                );
+
+            } else {
+
+                icon.classList.replace(
+                    "fa-sun",
+                    "fa-moon"
+                );
+
+            }
+
+        }
+    );
+
+
+    updateCartCount();
+
+</script>
+
+</body>
+
+</html>

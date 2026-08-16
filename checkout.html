@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | LUXORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="dark-mode.css">
+
+    <style>
+
+        /* ================= CHECKOUT ================= */
+
+        .checkout-page {
+            padding: 70px 7% 100px;
+        }
+
+        .checkout-heading {
+            margin-bottom: 45px;
+        }
+
+        .checkout-heading h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            letter-spacing: -3px;
+            margin-top: 10px;
+        }
+
+        .checkout-heading p {
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* FORM */
+
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-section {
+            padding: 28px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background: var(--surface);
+        }
+
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .form-number {
+            width: 32px;
+            height: 32px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--primary);
+            color: white;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .form-section-header h2 {
+            font-size: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid var(--border);
+            border-radius: 11px;
+
+            background: var(--surface-2);
+            color: var(--text);
+
+            outline: none;
+
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px rgba(118, 87, 255, 0.08);
+        }
+
+        .form-group small {
+            color: #ff4f76;
+            font-size: 10px;
+            display: none;
+        }
+
+        /* PAYMENT */
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            padding: 16px;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-option.active {
+            border-color: var(--primary);
+
+            background:
+                rgba(118, 87, 255, 0.06);
+        }
+
+        .payment-option input {
+            accent-color: var(--primary);
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 10px;
+
+            background: var(--surface-2);
+
+            color: var(--primary);
+        }
+
+        .payment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .payment-info strong {
+            font-size: 13px;
+        }
+
+        .payment-info small {
+            color: var(--text-light);
+            font-size: 10px;
+        }
+
+        /* ORDER SUMMARY */
+
+        .checkout-summary {
+            padding: 28px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background: var(--surface);
+
+            position: sticky;
+            top: 100px;
+        }
+
+        .checkout-summary h2 {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .checkout-products {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            max-height: 300px;
+            overflow-y: auto;
+
+            padding-right: 5px;
+        }
+
+        .checkout-product {
+            display: grid;
+            grid-template-columns: 55px 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .checkout-product-image {
+            width: 55px;
+            height: 55px;
+
+            border-radius: 12px;
+
+            display: grid;
+            place-items: center;
+
+            color: white;
+        }
+
+        .checkout-product-image.purple {
+            background: linear-gradient(135deg, #7657ff, #c06cff);
+        }
+
+        .checkout-product-image.blue {
+            background: linear-gradient(135deg, #19b9ff, #7657ff);
+        }
+
+        .checkout-product-image.pink {
+            background: linear-gradient(135deg, #ff5db1, #ff7a59);
+        }
+
+        .checkout-product-image.orange {
+            background: linear-gradient(135deg, #ff8a00, #ff3d81);
+        }
+
+        .checkout-product-info strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .checkout-product-info small {
+            color: var(--text-light);
+            font-size: 9px;
+        }
+
+        .checkout-product-price {
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .checkout-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 22px 0;
+        }
+
+        .checkout-summary-row {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 8px 0;
+
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .checkout-summary-row strong {
+            color: var(--text);
+        }
+
+        .checkout-total {
+            margin-top: 12px;
+            padding-top: 18px;
+
+            border-top: 1px solid var(--border);
+
+            font-size: 14px;
+        }
+
+        .checkout-total strong {
+            font-size: 22px;
+        }
+
+        .place-order-btn {
+            width: 100%;
+
+            margin-top: 25px;
+            padding: 17px;
+
+            border: none;
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--pink)
+                );
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(118, 87, 255, 0.3);
+        }
+
+        .secure-checkout {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+
+            margin-top: 15px;
+
+            color: var(--text-light);
+
+            font-size: 10px;
+        }
+
+        .secure-checkout i {
+            color: #20b978;
+        }
+
+        /* SUCCESS */
+
+        .order-success {
+            display: none;
+
+            text-align: center;
+
+            max-width: 600px;
+
+            margin: 80px auto;
+
+            padding: 60px 30px;
+
+            border: 1px solid var(--border);
+            border-radius: 25px;
+
+            background: var(--surface);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+
+            margin: 0 auto 25px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: rgba(32,185,120,0.1);
+
+            color: #20b978;
+
+            font-size: 35px;
+        }
+
+        .order-success h1 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .order-success p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .order-number {
+            margin: 25px 0;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: var(--surface-2);
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .success-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .success-buttons a {
+            padding: 13px 20px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .success-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .success-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+
+        @media(max-width: 950px) {
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                position: static;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .checkout-page {
+                padding: 50px 5% 70px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .success-buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <span class="logo-icon">L</span>
+
+        <span>LUXORA</span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#offers">Offers</a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+        <button class="icon-btn" id="themeBtn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+
+        <a href="profile.html" class="icon-btn">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a href="cart.html" class="cart-btn">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span class="cart-count">0</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="checkout-page" id="checkoutPage">
+
+
+    <div class="checkout-heading">
+
+        <span class="section-label">
+            SECURE CHECKOUT
+        </span>
+
+        <h1>Almost yours.</h1>
+
+        <p>
+            Complete your details and place your order.
+        </p>
+
+    </div>
+
+
+    <div class="checkout-layout">
+
+
+        <!-- ================= FORM ================= -->
+
+        <form
+            class="checkout-form"
+            id="checkoutForm">
+
+
+            <!-- CUSTOMER -->
+
+            <section class="form-section">
+
+                <div class="form-section-header">
+
+                    <span class="form-number">1</span>
+
+                    <h2>Contact Information</h2>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number *
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="03XX XXXXXXX"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="email">
+                            Email Address *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADDRESS -->
+
+            <section class="form-section">
+
+                <div class="form-section-header">
+
+                    <span class="form-number">2</span>
+
+                    <h2>Delivery Address</h2>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City *
+                        </label>
+
+                        <select id="city" required>
+
+                            <option value="">
+                                Select City
+                            </option>
+
+                            <option value="Karachi">
+                                Karachi
+                            </option>
+
+                            <option value="Lahore">
+                                Lahore
+                            </option>
+
+                            <option value="Islamabad">
+                                Islamabad
+                            </option>
+
+                            <option value="Rawalpindi">
+                                Rawalpindi
+                            </option>
+
+                            <option value="Hyderabad">
+                                Hyderabad
+                            </option>
+
+                            <option value="Multan">
+                                Multan
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="postal">
+                            Postal Code
+                        </label>
+
+                        <input
+                            type="text"
+                            id="postal"
+                            placeholder="Postal code">
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="address">
+                            Complete Address *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="address"
+                            placeholder="House number, street, area..."
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="landmark">
+                            Nearby Landmark
+                        </label>
+
+                        <input
+                            type="text"
+                            id="landmark"
+                            placeholder="Optional">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT -->
+
+            <section class="form-section">
+
+                <div class="form-section-header">
+
+                    <span class="form-number">3</span>
+
+                    <h2>Payment Method</h2>
+
+                </div>
+
+
+                <div class="payment-options">
+
+
+                    <label class="payment-option active">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cod"
+                            checked>
+
+                        <div class="payment-icon">
+
+                            <i class="fa-solid fa-money-bill-wave"></i>
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Cash on Delivery
+                            </strong>
+
+                            <small>
+                                Pay when your order arrives
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="bank">
+
+                        <div class="payment-icon">
+
+                            <i class="fa-solid fa-building-columns"></i>
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Bank Transfer
+                            </strong>
+
+                            <small>
+                                Pay directly through your bank
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="card">
+
+                        <div class="payment-icon">
+
+                            <i class="fa-regular fa-credit-card"></i>
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Debit / Credit Card
+                            </strong>
+
+                            <small>
+                                Secure online payment
+                            </small>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+        </form>
+
+
+        <!-- ================= SUMMARY ================= -->
+
+        <aside class="checkout-summary">
+
+            <h2>Your Order</h2>
+
+
+            <div
+                class="checkout-products"
+                id="checkoutProducts">
+            </div>
+
+
+            <div class="checkout-divider"></div>
+
+
+            <div class="checkout-summary-row">
+
+                <span>Subtotal</span>
+
+                <strong id="checkoutSubtotal">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="checkout-summary-row">
+
+                <span>Shipping</span>
+
+                <strong id="checkoutShipping">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="checkout-summary-row">
+
+                <span>Discount</span>
+
+                <strong id="checkoutDiscount">
+                    - Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="checkout-summary-row checkout-total">
+
+                <span>Total</span>
+
+                <strong id="checkoutTotal">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <button
+                class="place-order-btn"
+                id="placeOrderBtn">
+
+                Place Order
+
+                <i class="fa-solid fa-check"></i>
+
+            </button>
+
+
+            <div class="secure-checkout">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Secure & protected checkout
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- ================= SUCCESS ================= -->
+
+<section
+    class="order-success"
+    id="orderSuccess">
+
+    <div class="success-icon">
+
+        <i class="fa-solid fa-check"></i>
+
+    </div>
+
+
+    <h1>Order Confirmed! 🎉</h1>
+
+
+    <p>
+        Thank you for shopping with LUXORA.
+        Your order has been successfully placed.
+    </p>
+
+
+    <div class="order-number">
+
+        Order ID:
+        <span id="orderNumber"></span>
+
+    </div>
+
+
+    <div class="success-buttons">
+
+        <a
+            href="order.html"
+            class="success-primary">
+
+            Track Order
+
+        </a>
+
+
+        <a
+            href="shop.html"
+            class="success-secondary">
+
+            Continue Shopping
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<script src="checkout.js"></script>
+
+</body>
+
+</html>

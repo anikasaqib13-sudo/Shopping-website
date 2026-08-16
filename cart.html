@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart | LUXORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="dark-mode.css">
+
+    <style>
+
+        .cart-page {
+            padding: 70px 7% 100px;
+        }
+
+        .cart-heading {
+            margin-bottom: 40px;
+        }
+
+        .cart-heading h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            letter-spacing: -3px;
+            margin-top: 10px;
+        }
+
+        .cart-heading p {
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 20px;
+            align-items: center;
+
+            padding: 20px;
+
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+
+            transition: 0.3s;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .cart-product-image {
+            width: 120px;
+            height: 120px;
+
+            border-radius: 16px;
+
+            display: grid;
+            place-items: center;
+
+            color: white;
+            font-size: 40px;
+        }
+
+        .cart-product-image.purple {
+            background: linear-gradient(135deg, #7657ff, #c06cff);
+        }
+
+        .cart-product-image.blue {
+            background: linear-gradient(135deg, #19b9ff, #7657ff);
+        }
+
+        .cart-product-image.pink {
+            background: linear-gradient(135deg, #ff5db1, #ff7a59);
+        }
+
+        .cart-product-image.orange {
+            background: linear-gradient(135deg, #ff8a00, #ff3d81);
+        }
+
+        .cart-product-info h3 {
+            font-size: 17px;
+        }
+
+        .cart-category {
+            display: block;
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .cart-product-price {
+            margin-top: 12px;
+            font-weight: 800;
+        }
+
+        .cart-product-info small {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-light);
+        }
+
+        .cart-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: var(--surface-2);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .quantity-control button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quantity-control span {
+            width: 35px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .remove-btn {
+            width: 38px;
+            height: 38px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: rgba(255, 79, 118, 0.08);
+            color: #ff4f76;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #ff4f76;
+            color: white;
+        }
+
+        /* SUMMARY */
+
+        .cart-summary {
+            padding: 28px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background: var(--surface);
+
+            position: sticky;
+            top: 100px;
+        }
+
+        .cart-summary h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 12px 0;
+
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .summary-row strong {
+            color: var(--text);
+        }
+
+        .discount-row strong {
+            color: #20b978;
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--border);
+            margin-top: 10px;
+            padding-top: 20px;
+        }
+
+        .summary-total strong {
+            font-size: 23px;
+        }
+
+        .coupon-box {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .coupon-box input {
+            width: 100%;
+            min-width: 0;
+
+            padding: 12px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            outline: none;
+
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .coupon-box button {
+            padding: 0 15px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--text);
+            color: white;
+
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .coupon-box button:hover {
+            background: var(--primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--pink)
+            );
+
+            color: white;
+
+            font-weight: 800;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(118, 87, 255, 0.25);
+        }
+
+        .continue-shopping {
+            display: flex;
+            justify-content: center;
+
+            margin-top: 15px;
+
+            color: var(--primary);
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* EMPTY CART */
+
+        .empty-cart {
+            display: none;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 65px;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .empty-cart h2 {
+            font-size: 30px;
+        }
+
+        .empty-cart p {
+            color: var(--text-light);
+            margin: 10px 0 25px;
+        }
+
+        /* COUPON MESSAGE */
+
+        .coupon-message {
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .coupon-success {
+            color: #20b978;
+        }
+
+        .coupon-error {
+            color: #ff4f76;
+        }
+
+
+        @media(max-width: 900px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .cart-page {
+                padding: 50px 5% 70px;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .cart-product-image {
+                width: 80px;
+                height: 80px;
+                font-size: 30px;
+            }
+
+            .cart-actions {
+                grid-column: 1 / -1;
+                justify-content: space-between;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LUXORA</span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#offers">Offers</a>
+
+    </nav>
+
+    <div class="nav-actions">
+
+        <button class="icon-btn" id="themeBtn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="profile.html" class="icon-btn">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html" class="cart-btn">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count">0</span>
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="cart-page">
+
+    <div class="cart-heading">
+
+        <span class="section-label">
+            YOUR SHOPPING BAG
+        </span>
+
+        <h1>Your Cart.</h1>
+
+        <p id="cartItemText">
+            Your selected products are here.
+        </p>
+
+    </div>
+
+
+    <!-- CART -->
+
+    <div class="cart-layout" id="cartLayout">
+
+        <div class="cart-items" id="cartItems"></div>
+
+
+        <!-- SUMMARY -->
+
+        <aside class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong id="subtotal">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Shipping</span>
+
+                <strong id="shipping">
+                    Rs. 200
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row discount-row">
+
+                <span>Discount</span>
+
+                <strong id="discount">
+                    - Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="coupon-box">
+
+                <input
+                    type="text"
+                    id="couponInput"
+                    placeholder="Coupon code">
+
+                <button id="couponBtn">
+                    Apply
+                </button>
+
+            </div>
+
+            <div
+                id="couponMessage"
+                class="coupon-message">
+            </div>
+
+
+            <div class="summary-row summary-total">
+
+                <span>Total</span>
+
+                <strong id="total">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <button
+                class="checkout-btn"
+                id="checkoutBtn">
+
+                Proceed to Checkout
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <a
+                href="shop.html"
+                class="continue-shopping">
+
+                ← Continue Shopping
+
+            </a>
+
+        </aside>
+
+    </div>
+
+
+    <!-- EMPTY -->
+
+    <div
+        class="empty-cart"
+        id="emptyCart">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <h2>Your cart is empty</h2>
+
+        <p>
+            Looks like you haven't added
+            anything to your cart yet.
+        </p>
+
+        <a
+            href="shop.html"
+            class="primary-btn">
+
+            Start Shopping
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<script src="cart.js"></script>
+
+</body>
+
+</html>

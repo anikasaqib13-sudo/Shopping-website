@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account | LUXORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="dark-mode.css">
+
+    <style>
+
+        .account-page {
+            min-height: calc(100vh - 80px);
+            padding: 70px 7% 100px;
+        }
+
+        /* LOGIN */
+
+        .auth-container {
+            max-width: 480px;
+            margin: 40px auto;
+        }
+
+        .auth-card {
+            padding: 40px;
+
+            border: 1px solid var(--border);
+            border-radius: 25px;
+
+            background: var(--surface);
+
+            box-shadow: var(--shadow);
+        }
+
+        .auth-logo {
+            width: 55px;
+            height: 55px;
+
+            display: grid;
+            place-items: center;
+
+            margin: 0 auto 25px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--pink)
+                );
+
+            color: white;
+
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .auth-card h1 {
+            text-align: center;
+
+            font-size: 30px;
+
+            letter-spacing: -1px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+
+            color: var(--text-light);
+
+            font-size: 12px;
+
+            margin-top: 8px;
+            margin-bottom: 30px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .auth-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .auth-group label {
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--text-light);
+
+            font-size: 13px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+
+            padding: 14px 15px 14px 42px;
+
+            border: 1px solid var(--border);
+            border-radius: 11px;
+
+            background: var(--surface-2);
+            color: var(--text);
+
+            outline: none;
+
+            font-family: inherit;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(118,87,255,0.08);
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: var(--text-light);
+
+            cursor: pointer;
+        }
+
+        .auth-button {
+            margin-top: 5px;
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--pink)
+                );
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(118,87,255,0.25);
+        }
+
+        .auth-switch {
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: var(--text-light);
+
+            font-size: 11px;
+        }
+
+        .auth-switch button {
+            border: none;
+
+            background: transparent;
+
+            color: var(--primary);
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        .auth-message {
+            display: none;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            font-size: 11px;
+
+            text-align: center;
+        }
+
+        .auth-message.error {
+            display: block;
+
+            color: #ff4f76;
+
+            background:
+                rgba(255,79,118,0.08);
+        }
+
+        .auth-message.success {
+            display: block;
+
+            color: #20b978;
+
+            background:
+                rgba(32,185,120,0.08);
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 35px;
+        }
+
+        .dashboard-heading h1 {
+            font-size: clamp(40px, 5vw, 60px);
+
+            letter-spacing: -3px;
+
+            margin-top: 10px;
+        }
+
+        .dashboard-heading p {
+            color: var(--text-light);
+
+            margin-top: 8px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+
+            grid-template-columns: 250px 1fr;
+
+            gap: 25px;
+        }
+
+        /* SIDEBAR */
+
+        .account-sidebar {
+            padding: 20px;
+
+            border: 1px solid var(--border);
+            border-radius: 20px;
+
+            background: var(--surface);
+
+            height: max-content;
+        }
+
+        .account-user {
+            text-align: center;
+
+            padding: 15px 5px 25px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+
+            margin: 0 auto 12px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--pink)
+                );
+
+            color: white;
+
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .account-user strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .account-user small {
+            display: block;
+
+            color: var(--text-light);
+
+            margin-top: 5px;
+
+            font-size: 9px;
+        }
+
+        .account-menu {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            margin-top: 15px;
+        }
+
+        .account-menu button {
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: transparent;
+
+            color: var(--text-light);
+
+            text-align: left;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+        .account-menu button:hover,
+        .account-menu button.active {
+            background:
+                rgba(118,87,255,0.08);
+
+            color: var(--primary);
+        }
+
+        .logout-button {
+            color: #ff4f76 !important;
+        }
+
+        /* CONTENT */
+
+        .dashboard-content {
+            padding: 30px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background: var(--surface);
+        }
+
+        .dashboard-tab {
+            display: none;
+        }
+
+        .dashboard-tab.active {
+            display: block;
+        }
+
+        .tab-title {
+            margin-bottom: 25px;
+        }
+
+        .tab-title h2 {
+            font-size: 21px;
+        }
+
+        .tab-title p {
+            color: var(--text-light);
+
+            font-size: 11px;
+
+            margin-top: 5px;
+        }
+
+        /* STATS */
+
+        .account-stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 20px;
+
+            border-radius: 15px;
+
+            background: var(--surface-2);
+        }
+
+        .stat-card i {
+            color: var(--primary);
+
+            font-size: 20px;
+
+            margin-bottom: 12px;
+        }
+
+        .stat-card strong {
+            display: block;
+
+            font-size: 23px;
+        }
+
+        .stat-card span {
+            color: var(--text-light);
+
+            font-size: 9px;
+        }
+
+        /* PROFILE INFO */
+
+        .profile-fields {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .profile-field {
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: var(--surface-2);
+        }
+
+        .profile-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .profile-field span {
+            display: block;
+
+            color: var(--text-light);
+
+            font-size: 9px;
+
+            margin-bottom: 6px;
+        }
+
+        .profile-field strong {
+            font-size: 12px;
+        }
+
+        /* ORDERS */
+
+        .user-order {
+            padding: 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .user-order-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .user-order-top strong {
+            font-size: 12px;
+        }
+
+        .user-order-status {
+            color: #20b978;
+
+            background:
+                rgba(32,185,120,0.08);
+
+            padding: 6px 9px;
+
+            border-radius: 8px;
+
+            font-size: 8px;
+
+            font-weight: 800;
+        }
+
+        .user-order-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 12px;
+
+            color: var(--text-light);
+
+            font-size: 10px;
+        }
+
+        .no-orders {
+            padding: 50px 20px;
+
+            text-align: center;
+
+            color: var(--text-light);
+        }
+
+        .no-orders i {
+            display: block;
+
+            font-size: 40px;
+
+            color: var(--primary);
+
+            margin-bottom: 15px;
+        }
+
+        /* WISHLIST */
+
+        .wishlist-empty {
+            padding: 60px 20px;
+
+            text-align: center;
+
+            color: var(--text-light);
+        }
+
+        .wishlist-empty i {
+            font-size: 45px;
+
+            color: #ff4f76;
+
+            margin-bottom: 15px;
+        }
+
+
+        @media(max-width: 800px) {
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-sidebar {
+                position: static;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .account-page {
+                padding: 50px 5% 70px;
+            }
+
+            .auth-card {
+                padding: 28px 20px;
+            }
+
+            .account-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-field.full {
+                grid-column: auto;
+            }
+
+            .dashboard-content {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <span class="logo-icon">L</span>
+
+        <span>LUXORA</span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#offers">Offers</a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+        <button
+            class="icon-btn"
+            id="themeBtn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+
+        <a href="profile.html" class="icon-btn">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a href="cart.html" class="cart-btn">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span class="cart-count">0</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="account-page">
+
+
+    <!-- ================= AUTH ================= -->
+
+    <section
+        class="auth-container"
+        id="authContainer">
+
+
+        <div class="auth-card">
+
+            <div class="auth-logo">
+                L
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <div id="loginBox">
+
+                <h1>Welcome back.</h1>
+
+                <p class="auth-subtitle">
+                    Login to continue shopping with LUXORA.
+                </p>
+
+
+                <form
+                    class="auth-form"
+                    id="loginForm">
+
+
+                    <div class="auth-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="you@example.com"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('loginPassword', this)">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="auth-message"
+                        id="loginMessage">
+                    </div>
+
+
+                    <button
+                        class="auth-button"
+                        type="submit">
+
+                        Login
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+
+                    Don't have an account?
+
+                    <button id="showSignup">
+                        Create one
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIGNUP -->
+
+            <div
+                id="signupBox"
+                style="display:none;">
+
+                <h1>Create account.</h1>
+
+                <p class="auth-subtitle">
+                    Join LUXORA and start shopping.
+                </p>
+
+
+                <form
+                    class="auth-form"
+                    id="signupForm">
+
+
+                    <div class="auth-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="signupName"
+                                placeholder="Your name"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="signupEmail"
+                                placeholder="you@example.com"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                placeholder="Create password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('signupPassword', this)">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="auth-message"
+                        id="signupMessage">
+                    </div>
+
+
+                    <button
+                        class="auth-button"
+                        type="submit">
+
+                        Create Account
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+
+                    Already have an account?
+
+                    <button id="showLogin">
+                        Login
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section
+        class="dashboard"
+        id="dashboard">
+
+
+        <div class="dashboard-heading">
+
+            <span class="section-label">
+                MY ACCOUNT
+            </span>
+
+            <h1 id="welcomeName">
+                Welcome back.
+            </h1>
+
+            <p>
+                Manage your LUXORA account and orders.
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="account-sidebar">
+
+
+                <div class="account-user">
+
+                    <div
+                        class="user-avatar"
+                        id="userAvatar">
+
+                        A
+
+                    </div>
+
+
+                    <strong id="sidebarName">
+                        User
+                    </strong>
+
+
+                    <small id="sidebarEmail">
+                        user@example.com
+                    </small>
+
+                </div>
+
+
+                <div class="account-menu">
+
+
+                    <button
+                        class="active"
+                        data-tab="overview">
+
+                        <i class="fa-solid fa-grid-2"></i>
+
+                        Overview
+
+                    </button>
+
+
+                    <button
+                        data-tab="orders">
+
+                        <i class="fa-solid fa-box"></i>
+
+                        My Orders
+
+                    </button>
+
+
+                    <button
+                        data-tab="wishlist">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                        Wishlist
+
+                    </button>
+
+
+                    <button
+                        data-tab="profile">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        Profile
+
+                    </button>
+
+
+                    <button
+                        class="logout-button"
+                        id="logoutBtn">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- CONTENT -->
+
+            <div class="dashboard-content">
+
+
+                <!-- OVERVIEW -->
+
+                <div
+                    class="dashboard-tab active"
+                    id="overview">
+
+
+                    <div class="tab-title">
+
+                        <h2>Overview</h2>
+
+                        <p>
+                            Your shopping activity at a glance.
+                        </p>
+
+                    </div>
+
+
+                    <div class="account-stats">
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-box"></i>
+
+                            <strong id="orderCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Total Orders
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            <strong>
+                                0
+                            </strong>
+
+                            <span>
+                                Wishlist Items
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            <strong id="spentAmount">
+                                Rs. 0
+                            </strong>
+
+                            <span>
+                                Total Spent
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDERS -->
+
+                <div
+                    class="dashboard-tab"
+                    id="orders">
+
+
+                    <div class="tab-title">
+
+                        <h2>My Orders</h2>
+
+                        <p>
+                            View your recent orders.
+                        </p>
+
+                    </div>
+
+
+                    <div id="ordersList"></div>
+
+                </div>
+
+
+                <!-- WISHLIST -->
+
+                <div
+                    class="dashboard-tab"
+                    id="wishlist">
+
+
+                    <div class="tab-title">
+
+                        <h2>Wishlist</h2>
+
+                        <p>
+                            Products you've saved.
+                        </p>
+
+                    </div>
+
+
+                    <div class="wishlist-empty">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                        <h3>
+                            Your wishlist is empty
+                        </h3>
+
+                        <p>
+                            Save products you love
+                            and find them here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE -->
+
+                <div
+                    class="dashboard-tab"
+                    id="profile">
+
+
+                    <div class="tab-title">
+
+                        <h2>Profile Information</h2>
+
+                        <p>
+                            Your account details.
+                        </p>
+
+                    </div>
+
+
+                    <div class="profile-fields">
+
+
+                        <div class="profile-field">
+
+                            <span>
+                                Full Name
+                            </span>
+
+                            <strong id="profileName">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="profile-field">
+
+                            <span>
+                                Email
+                            </span>
+
+                            <strong id="profileEmail">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="profile-field">
+
+                            <span>
+                                Account Status
+                            </span>
+
+                            <strong>
+                                Active
+                            </strong>
+
+                        </div>
+
+
+                        <div class="profile-field">
+
+                            <span>
+                                Member Since
+                            </span>
+
+                            <strong id="memberSince">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    /* =========================================
+       ELEMENTS
+    ========================================= */
+
+    const authContainer =
+        document.getElementById(
+            "authContainer"
+        );
+
+
+    const dashboard =
+        document.getElementById(
+            "dashboard"
+        );
+
+
+    /* =========================================
+       CHECK LOGIN
+    ========================================= */
+
+    function checkLogin() {
+
+        const user =
+            JSON.parse(
+                localStorage.getItem(
+                    "luxoraUser"
+                )
+            );
+
+
+        if (user) {
+
+            authContainer.style.display =
+                "none";
+
+            dashboard.style.display =
+                "block";
+
+            loadDashboard(user);
+
+        } else {
+
+            authContainer.style.display =
+                "block";
+
+            dashboard.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =========================================
+       SIGNUP
+    ========================================= */
+
+    document.getElementById(
+        "signupForm"
+    ).addEventListener(
+        "submit",
+        function(e) {
+
+            e.preventDefault();
+
+
+            const name =
+                document.getElementById(
+                    "signupName"
+                ).value.trim();
+
+
+            const email =
+                document.getElementById(
+                    "signupEmail"
+                ).value.trim();
+
+
+            const password =
+                document.getElementById(
+                    "signupPassword"
+                ).value;
+
+
+            if (password.length < 6) {
+
+                showMessage(
+                    "signupMessage",
+                    "Password must be at least 6 characters.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            const user = {
+
+                name: name,
+
+                email: email,
+
+                password: password,
+
+                memberSince:
+                    new Date().toLocaleDateString()
+
+            };
+
+
+            localStorage.setItem(
+                "luxoraUser",
+                JSON.stringify(user)
+            );
+
+
+            showMessage(
+                "signupMessage",
+                "Account created successfully!",
+                "success"
+            );
+
+
+            setTimeout(() => {
+
+                checkLogin();
+
+            }, 800);
+
+        }
+    );
+
+
+    /* =========================================
+       LOGIN
+    ========================================= */
+
+    document.getElementById(
+        "loginForm"
+    ).addEventListener(
+        "submit",
+        function(e) {
+
+            e.preventDefault();
+
+
+            const email =
+                document.getElementById(
+                    "loginEmail"
+                ).value.trim();
+
+
+            const password =
+                document.getElementById(
+                    "loginPassword"
+                ).value;
+
+
+            const user =
+                JSON.parse(
+                    localStorage.getItem(
+                        "luxoraUser"
+                    )
+                );
+
+
+            if (!user) {
+
+                showMessage(
+                    "loginMessage",
+                    "No account found. Please create an account first.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            if (
+                user.email !== email ||
+                user.password !== password
+            ) {
+
+                showMessage(
+                    "loginMessage",
+                    "Incorrect email or password.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            showMessage(
+                "loginMessage",
+                "Login successful!",
+                "success"
+            );
+
+
+            setTimeout(() => {
+
+                checkLogin();
+
+            }, 600);
+
+        }
+    );
+
+
+    /* =========================================
+       SHOW SIGNUP
+    ========================================= */
+
+    document.getElementById(
+        "showSignup"
+    ).addEventListener(
+        "click",
+        () => {
+
+            document.getElementById(
+                "loginBox"
+            ).style.display = "none";
+
+
+            document.getElementById(
+                "signupBox"
+            ).style.display = "block";
+
+        }
+    );
+
+
+    /* =========================================
+       SHOW LOGIN
+    ========================================= */
+
+    document.getElementById(
+        "showLogin"
+    ).addEventListener(
+        "click",
+        () => {
+
+            document.getElementById(
+                "signupBox"
+            ).style.display = "none";
+
+
+            document.getElementById(
+                "loginBox"
+            ).style.display = "block";
+
+        }
+    );
+
+
+    /* =========================================
+       MESSAGE
+    ========================================= */
+
+    function showMessage(
+        id,
+        text,
+        type
+    ) {
+
+        const message =
+            document.getElementById(id);
+
+
+        message.textContent =
+            text;
+
+
+        message.className =
+            `auth-message ${type}`;
+
+    }
+
+
+    /* =========================================
+       PASSWORD TOGGLE
+    ========================================= */
+
+    function togglePassword(
+        inputId,
+        button
+    ) {
+
+        const input =
+            document.getElementById(
+                inputId
+            );
+
+
+        const icon =
+            button.querySelector(
+                "i"
+            );
+
+
+        if (
+            input.type === "password"
+        ) {
+
+            input.type = "text";
+
+            icon.classList.replace(
+                "fa-eye",
+                "fa-eye-slash"
+            );
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.replace(
+                "fa-eye-slash",
+                "fa-eye"
+            );
+
+        }
+
+    }
+
+
+    /* =========================================
+       DASHBOARD
+    ========================================= */
+
+    function loadDashboard(user) {
+
+        const firstLetter =
+            user.name
+                .charAt(0)
+                .toUpperCase();
+
+
+        document.getElementById(
+            "welcomeName"
+        ).textContent =
+            `Welcome, ${user.name}.`;
+
+
+        document.getElementById(
+            "sidebarName"
+        ).textContent =
+            user.name;
+
+
+        document.getElementById(
+            "sidebarEmail"
+        ).textContent =
+            user.email;
+
+
+        document.getElementById(
+            "userAvatar"
+        ).textContent =
+            firstLetter;
+
+
+        document.getElementById(
+            "profileName"
+        ).textContent =
+            user.name;
+
+
+        document.getElementById(
+            "profileEmail"
+        ).textContent =
+            user.email;
+
+
+        document.getElementById(
+            "memberSince"
+        ).textContent =
+            user.memberSince;
+
+
+        loadOrders();
+
+    }
+
+
+    /* =========================================
+       ORDERS
+    ========================================= */
+
+    function loadOrders() {
+
+        const orders =
+            JSON.parse(
+                localStorage.getItem(
+                    "luxoraOrders"
+                )
+            ) || [];
+
+
+        document.getElementById(
+            "orderCount"
+        ).textContent =
+            orders.length;
+
+
+        const totalSpent =
+            orders.reduce(
+                (total, order) =>
+                    total + order.total,
+                0
+            );
+
+
+        document.getElementById(
+            "spentAmount"
+        ).textContent =
+            `Rs. ${totalSpent.toLocaleString()}`;
+
+
+        const container =
+            document.getElementById(
+                "ordersList"
+            );
+
+
+        if (orders.length === 0) {
+
+            container.innerHTML = `
+
+                <div class="no-orders">
+
+                    <i class="fa-solid fa-box-open"></i>
+
+                    <h3>
+                        No orders yet
+                    </h3>
+
+                    <p>
+                        Your orders will appear here.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML = "";
+
+
+        orders.forEach(order => {
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "user-order";
+
+
+            item.innerHTML = `
+
+                <div class="user-order-top">
+
+                    <strong>
+                        ${order.id}
+                    </strong>
+
+                    <span class="user-order-status">
+
+                        ${order.status}
+
+                    </span>
+
+                </div>
+
+
+                <div class="user-order-bottom">
+
+                    <span>
+                        ${order.date}
+                    </span>
+
+                    <strong>
+                        Rs. ${order.total.toLocaleString()}
+                    </strong>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(item);
+
+        });
+
+    }
+
+
+    /* =========================================
+       MENU TABS
+    ========================================= */
+
+    document
+        .querySelectorAll(
+            ".account-menu button[data-tab]"
+        )
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    document
+                        .querySelectorAll(
+                            ".account-menu button"
+                        )
+                        .forEach(btn => {
+
+                            btn.classList.remove(
+                                "active"
+                            );
+
+                        });
+
+
+                    button.classList.add(
+                        "active"
+                    );
+
+
+                    document
+                        .querySelectorAll(
+                            ".dashboard-tab"
+                        )
+                        .forEach(tab => {
+
+                            tab.classList.remove(
+                                "active"
+                            );
+
+                        });
+
+
+                    document.getElementById(
+                        button.dataset.tab
+                    ).classList.add(
+                        "active"
+                    );
+
+                }
+            );
+
+        });
+
+
+    /* =========================================
+       LOGOUT
+    ========================================= */
+
+    document.getElementById(
+        "logoutBtn"
+    ).addEventListener(
+        "click",
+        () => {
+
+            localStorage.removeItem(
+                "luxoraUser"
+            );
+
+
+            location.reload();
+
+        }
+    );
+
+
+    /* =========================================
+       CART COUNT
+    ========================================= */
+
+    function updateCartCount() {
+
+        const cart =
+            JSON.parse(
+                localStorage.getItem(
+                    "luxoraCart"
+                )
+            ) || [];
+
+
+        const count =
+            cart.reduce(
+                (total, item) =>
+                    total + item.quantity,
+                0
+            );
+
+
+        const counter =
+            document.querySelector(
+                ".cart-count"
+            );
+
+
+        if (counter) {
+
+            counter.textContent =
+                count;
+
+        }
+
+    }
+
+
+    /* =========================================
+       DARK MODE
+    ========================================= */
+
+    document.getElementById(
+        "themeBtn"
+    ).addEventListener(
+        "click",
+        () => {
+
+            document.body.classList.toggle(
+                "dark"
+            );
+
+
+            const icon =
+                document
+                    .getElementById("themeBtn")
+                    .querySelector("i");
+
+
+            if (
+                document.body.classList.contains(
+                    "dark"
+                )
+            ) {
+
+                icon.classList.replace(
+                    "fa-moon",
+                    "fa-sun"
+                );
+
+            } else {
+
+                icon.classList.replace(
+                    "fa-sun",
+                    "fa-moon"
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================================
+       START
+    ========================================= */
+
+    checkLogin();
+
+    updateCartCount();
+
+</script>
+
+</body>
+
+</html>
